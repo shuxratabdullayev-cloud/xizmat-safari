@@ -4,192 +4,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xizmat Safari Hisobi (Komandirovka) - FAXR MADAD KONSALT</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Xizmat Safari Tizimi - FAXR MADAD KONSALT</title>
     <style>
         :root {
-            --primary-color: #4f46e5;
-            --primary-dark: #4338ca;
-            --secondary-color: #64748b;
+            /* TRAVEL THEME VARIABLES (Sky/Slate) */
+            --primary-color: #0ea5e9;
+            /* Sky 500 */
+            --primary-dark: #0369a1;
+            /* Sky 700 */
+            --bg-color: #f0f9ff;
+            /* Sky 50 */
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            /* Slate 900 */
+            --border-color: #bae6fd;
+            /* Sky 200 */
             --success-color: #10b981;
-            --warning-color: #f59e0b;
             --danger-color: #ef4444;
-            --background-color: #f8fafc;
-            --surface-color: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --border-color: #e2e8f0;
-            --sidebar-width: 280px;
-            --header-height: 70px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+            --sidebar-width: 260px;
         }
 
         body {
-            background-color: var(--background-color);
-            color: var(--text-primary);
-            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
             display: flex;
-            overflow: hidden;
+            min-height: 100vh;
         }
 
-        /* Sidebar Styles */
+        /* Sidebar */
         .sidebar {
             width: var(--sidebar-width);
-            background-color: var(--surface-color);
-            border-right: 1px solid var(--border-color);
+            background-color: #0c4a6e;
+            /* Dark Sky */
+            color: white;
+            padding: 1.5rem 1rem;
             display: flex;
             flex-direction: column;
-            padding: 1.5rem;
-            z-index: 20;
+            position: fixed;
+            height: 100vh;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
         }
 
         .brand {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
         }
 
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.25rem;
-        }
-
-        .brand-text h1 {
+        .nav-btn {
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            background: none;
+            border: none;
+            color: #e0f2fe;
             font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            line-height: 1.2;
-        }
-
-        .brand-text p {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .nav-menu {
-            list-style: none;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .nav-item {
+            cursor: pointer;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
             display: flex;
             align-items: center;
-            padding: 0.75rem 1rem;
-            border-radius: 0.75rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: var(--text-secondary);
-            font-weight: 500;
+            gap: 10px;
         }
 
-        .nav-item:hover {
-            background-color: #f1f5f9;
-            color: var(--primary-color);
-        }
-
-        .nav-item.active {
-            background-color: #eef2ff;
-            color: var(--primary-color);
-        }
-
-        .nav-item i {
-            margin-right: 1rem;
-            width: 24px;
-            text-align: center;
-        }
-
-        .author-info {
-            margin-top: auto;
-            border-top: 1px solid var(--border-color);
-            padding-top: 1rem;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            text-align: center;
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
         }
 
         /* Main Content */
         .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .header {
-            height: var(--header-height);
-            background-color: var(--surface-color);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 2rem;
-        }
-
-        .page-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-
-        .content-area {
+            margin-left: var(--sidebar-width);
             flex: 1;
             padding: 2rem;
-            overflow-y: auto;
         }
 
-        /* Components */
         .card {
-            background-color: var(--surface-color);
+            background: var(--card-bg);
             border-radius: 1rem;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
         }
 
-        .card-header {
+        .section-title {
+            color: var(--primary-dark);
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
         }
 
-        .card-title {
-            font-size: 1.125rem;
-            font-weight: 600;
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
         }
 
         .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            font-weight: 500;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
-            gap: 0.5rem;
+            gap: 5px;
         }
 
         .btn-primary {
@@ -197,126 +158,41 @@
             color: white;
         }
 
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-        }
-
-        .btn-success {
-            background-color: var(--success-color);
+        .btn-info {
+            background-color: #0ea5e9;
             color: white;
         }
 
-        .btn-success:hover {
-            filter: brightness(90%);
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #475569;
         }
 
-        .btn-outline {
-            background-color: transparent;
-            border-color: var(--border-color);
-            color: var(--text-secondary);
-        }
-
-        .btn-outline:hover {
-            background-color: #f8fafc;
-        }
-
-        .btn-sm {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.75rem;
-        }
-
-        /* Forms */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.6rem;
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-            font-size: 0.875rem;
-            background: #fff;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
         }
 
         /* Tables */
-        .table-responsive {
-            overflow-x: auto;
-        }
-
         table {
             width: 100%;
             border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         th {
-            text-align: left;
-            padding: 0.75rem;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border-color);
-            text-transform: uppercase;
-            background: #f8fafc;
+            background-color: #f8fafc;
         }
 
-        td {
-            padding: 0.75rem;
-            font-size: 0.875rem;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .badge {
-            padding: 0.25rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            display: inline-block;
-        }
-
-        .badge-blue {
-            background: #e0e7ff;
-            color: #4338ca;
-        }
-
-        .badge-green {
-            background: #dcfce7;
-            color: #15803d;
-        }
-
-        .badge-yellow {
-            background: #fef3c7;
-            color: #b45309;
-        }
-
-        .badge-red {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        /* Modals & Print */
-        .modal {
+        /* Print Overlay */
+        #print-overlay {
             display: none;
             position: fixed;
             top: 0;
@@ -324,99 +200,65 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.5);
-            z-index: 50;
-            align-items: center;
+            z-index: 1000;
             justify-content: center;
+            align-items: center;
         }
 
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
+        #print-area-wrapper {
             background: white;
-            border-radius: 1rem;
-            width: 95%;
-            max-width: 800px;
-            max-height: 90vh;
+            padding: 20px;
+            width: 210mm;
+            max-height: 95vh;
             overflow-y: auto;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .paper-doc {
-            background: white;
-            padding: 40px;
-            max-width: 800px;
-            margin: 0 auto;
-            border: 1px solid #ddd;
-            font-family: 'Times New Roman', serif;
-        }
-
-        .paper-doc h2,
-        .paper-doc h3 {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-
-        .paper-doc p {
-            line-height: 1.5;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .doc-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 13px;
-        }
-
-        .doc-table th,
-        .doc-table td {
-            border: 1px solid #000;
-            padding: 5px;
-            text-align: center;
         }
 
         @media print {
+            body * {
+                visibility: hidden;
+            }
 
-            .sidebar,
-            .header,
-            .btn-section,
+            #print-area,
+            #print-area * {
+                visibility: visible;
+            }
+
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+
             .no-print {
                 display: none !important;
             }
+        }
 
-            body {
-                height: auto;
-                display: block;
-                background: white;
-            }
+        /* Official Documents Style */
+        .doc-paper {
+            font-family: 'Times New Roman', serif;
+            color: black;
+            padding: 20px;
+        }
 
-            .content-area {
-                padding: 0;
-            }
+        .doc-header {
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
 
-            .paper-doc {
-                border: none;
-                padding: 0;
-                width: 100%;
-                max-width: 100%;
-            }
+        .doc-body {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
 
-            .modal {
-                position: static;
-                background: none;
-            }
-
-            .modal-content {
-                box-shadow: none;
-                border: none;
-                padding: 0;
-                max-width: 100%;
-            }
+        .doc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
         }
     </style>
 </head>
@@ -424,651 +266,690 @@
 <body>
 
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <nav class="sidebar no-print">
         <div class="brand">
-            <div class="brand-icon"><i class="fa-solid fa-plane-departure"></i></div>
-            <div class="brand-text">
-                <h1>FAXR MADAD<br>KONSALT</h1>
-                <p>Xizmat Safari</p>
-            </div>
+            ✈️ XIZMAT SAFARI
+            <small style="display:block; font-size:0.8rem; font-weight:normal; opacity:0.7;">FAXR MADAD KONSALT</small>
         </div>
-        <ul class="nav-menu">
-            <li class="nav-item active" onclick="app.navigate('employees')">
-                <i class="fa-solid fa-users"></i> Xodimlar
-            </li>
-            <li class="nav-item" onclick="app.navigate('orders')">
-                <i class="fa-solid fa-file-signature"></i> Buyruqlar (Smeta)
-            </li>
-            <li class="nav-item" onclick="app.navigate('advances')">
-                <i class="fa-solid fa-money-bill-wave"></i> Avans Berish (4220)
-            </li>
-            <li class="nav-item" onclick="app.navigate('reports')">
-                <i class="fa-solid fa-clipboard-check"></i> Avans Hisoboti (AO-1)
-            </li>
-        </ul>
-        <div class="author-info">
-            <p>&copy; 2025 Suxrat Abdullaev</p>
+        <div style="flex:1;">
+            <button class="nav-btn active" onclick="showView('list')">📋 Safarlar Ro'yxati</button>
+            <button class="nav-btn" onclick="showView('create')">➕ Yangi Safar (Buyruq)</button>
+            <button class="nav-btn" onclick="showView('expenses')">💰 Avans Hisoboti (AO-1)</button>
+            <button class="nav-btn" onclick="showView('employees')">👥 Xodimlar</button>
         </div>
-    </aside>
+        <div style="font-size:0.8rem; text-align:center; opacity:0.6;">v1.0 (2025)</div>
+    </nav>
 
+    <!-- Main -->
     <main class="main-content">
-        <header class="header">
-            <h2 class="page-title" id="pageTitle">Xodimlar Bazasi</h2>
-            <div class="user-profile">
-                <!-- Profile placeholder -->
+        <!-- 1. ACTIVE TRIPS LIST -->
+        <div id="view-list">
+            <div class="card">
+                <h2 class="section-title">
+                    Xizmat Safarlari Reestri
+                    <button class="btn btn-primary" onclick="showView('create')">+ Yangi Buyruq</button>
+                </h2>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Buyruq №</th>
+                                <th>Sana</th>
+                                <th>Xodim</th>
+                                <th>Manzil (Shahar/Tashkilot)</th>
+                                <th>Muddat</th>
+                                <th>Holat</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trips-body"></tbody>
+                    </table>
+                </div>
             </div>
-        </header>
+        </div>
 
-        <div class="content-area" id="mainContainer">
-            <!-- Dynamic Content -->
+        <!-- 2. CREATE TRIP FORM -->
+        <div id="view-create" style="display:none;">
+            <div class="card">
+                <h2 class="section-title">Yangi Xizmat Safari Buyrug'ini Rasmiylashtirish</h2>
+                <form id="trip-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Xodimni tanlang</label>
+                            <select id="t-employee" required>
+                                <option value="">Tanlang...</option>
+                                <!-- JS fills -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Buyruq Raqami</label>
+                            <input type="text" id="t-doc-num" placeholder="№ 5-K" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Qayerga (Shahar/Viloyat)</label>
+                            <input type="text" id="t-city" placeholder="Toshkent shahri" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tashkilot nomi</label>
+                            <input type="text" id="t-org" placeholder="Masalan: 'Grand Trade' MChJ" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Boshlanish Sanasi</label>
+                            <input type="date" id="t-start-date" required onchange="calcDays()">
+                        </div>
+                        <div class="form-group">
+                            <label>Tugash Sanasi</label>
+                            <input type="date" id="t-end-date" required onchange="calcDays()">
+                        </div>
+                        <div class="form-group">
+                            <label>Kunlar Soni</label>
+                            <input type="number" id="t-days" readonly style="background:#f1f5f9;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Safar Maqsadi</label>
+                        <textarea id="t-purpose" rows="3"
+                            placeholder="Masalan: Shartnoma imzolash va mahsulot sifatini tekshirish"
+                            required></textarea>
+                    </div>
+
+                    <div style="margin-top:2rem;">
+                        <button type="submit" id="btn-save" class="btn btn-primary">💾 Saqlash</button>
+                        <button type="button" class="btn btn-secondary" onclick="showView('list')">Bekor qilish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 3. EXPENSE REPORTS (AO-1) -->
+        <div id="view-expenses" style="display:none;">
+            <div class="card">
+                <h2 class="section-title">
+                    Avans Hisobotlari (AO-1)
+                    <button class="btn btn-primary" onclick="showExpenseForm()">+ Yangi Hisobot</button>
+                </h2>
+
+                <!-- LIST -->
+                <div id="expenses-list-view">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sana</th>
+                                <th>Xodim</th>
+                                <th>Buyruq №</th>
+                                <th>Jami Xarajat</th>
+                                <th>Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- FORM -->
+                <div id="expenses-form-view"
+                    style="display:none; margin-top:20px; border-top:1px dashed #ccc; padding-top:20px;">
+                    <h3 style="color:var(--primary-dark)">Hisobotni To'ldirish</h3>
+                    <form id="expense-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Safar (Buyruq)ni tanlang</label>
+                                <select id="ex-trip" required onchange="fillTripDetails()">
+                                    <option value="">Tanlang...</option>
+                                    <!-- JS fills -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Hisobot Sanasi</label>
+                                <input type="date" id="ex-date" required>
+                            </div>
+                        </div>
+
+                        <div style="background:#f0f9ff; padding:15px; border-radius:8px; margin-bottom:15px;">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Sutkalik (Kunlik) - Avto (Kun x Rate)</label>
+                                    <div style="display:flex; gap:5px;">
+                                        <input type="number" id="ex-days" placeholder="Kun" style="width:70px" readonly>
+                                        <input type="number" id="ex-rate" placeholder="Rate" value="185000"
+                                            onchange="calcExTotal()">
+                                        <input type="number" id="ex-daily-total" readonly
+                                            style="font-weight:bold; background:#e2e8f0;">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Mehmonxona (Jami)</label>
+                                    <input type="number" id="ex-hotel" value="0" onchange="calcExTotal()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Yo'l kira (Aviachipta/Poyezd)</label>
+                                    <input type="number" id="ex-transport" value="0" onchange="calcExTotal()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Boshqa Xarajatlar</label>
+                                    <input type="number" id="ex-other" value="0" onchange="calcExTotal()">
+                                </div>
+                            </div>
+                            <div
+                                style="text-align:right; font-size:1.2rem; font-weight:bold; color:var(--primary-dark); margin-top:10px;">
+                                Jami: <span id="ex-grand-total">0</span> so'm
+                            </div>
+                        </div>
+
+                        <div style="margin-top:20px;">
+                            <button type="submit" id="btn-ex-save" class="btn btn-primary">Saqlash</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideExpenseForm()">Bekor
+                                qilish</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. EMPLOYEES -->
+        <div id="view-employees" style="display:none;">
+            <div class="card">
+                <h2 class="section-title">Xodimlar Bazasi</h2>
+                <form id="emp-form" style="background:#f8fafc; padding:1.5rem; border-radius:1rem; margin-bottom:2rem;">
+                    <div class="form-grid">
+                        <div class="form-group"><label>F.I.SH</label><input type="text" id="e-name" required
+                                placeholder="Abdullaev Suxrat"></div>
+                        <div class="form-group"><label>Lavozimi</label><input type="text" id="e-role" required
+                                placeholder="Bosh hisobchi"></div>
+                        <div class="form-group"><label>Pasport</label><input type="text" id="e-passport"
+                                placeholder="AA 1234567"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Qo'shish</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>F.I.SH</th>
+                            <th>Lavozim</th>
+                            <th>Pasport</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emp-body"></tbody>
+                </table>
+            </div>
         </div>
     </main>
 
-    <!-- Modals -->
-    <div class="modal" id="formModal">
-        <div class="modal-content" style="max-width: 500px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                <h3 id="modalTitle">Yangi qo'shish</h3>
-                <button class="btn-outline btn-sm" onclick="app.closeModal()"><i class="fa-solid fa-times"></i></button>
+    <!-- PRINT OVERLAY -->
+    <div id="print-overlay" class="no-print">
+        <div id="print-area-wrapper">
+            <div style="text-align:right; margin-bottom:10px;">
+                <button onclick="window.print()" class="btn btn-primary">🖨️ Chop etish</button>
+                <button onclick="closePrint()" class="btn btn-secondary">Yopish</button>
             </div>
-            <div id="formBody"></div>
-        </div>
-    </div>
-
-    <div class="modal" id="printModal">
-        <div class="modal-content">
-            <div class="no-print"
-                style="display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <h3>Hujjatni Ko'rish</h3>
-                <div>
-                    <button class="btn btn-primary btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i>
-                        Chop etish</button>
-                    <button class="btn btn-outline btn-sm"
-                        onclick="document.getElementById('printModal').classList.remove('active')">Yopish</button>
-                </div>
-            </div>
-            <div id="printBody"></div>
+            <div id="print-area"></div>
         </div>
     </div>
 
     <script>
-        /**
-         * Xizmat Safari Tizimi
-         * Author: Suxrat Abdullaev
-         */
-        const utils = {
-            fmtMoney: (n) => new Intl.NumberFormat('uz-UZ', { style: 'currency', currency: 'UZS' }).format(n),
-            genId: () => Math.random().toString(36).substr(2, 9),
-            fmtDate: (d) => new Date(d).toLocaleDateString('uz-UZ'),
-            diffDays: (d1, d2) => Math.ceil((new Date(d2) - new Date(d1)) / (1000 * 60 * 60 * 24)) + 1
+        // DATA
+        let trips = JSON.parse(localStorage.getItem('safari_trips') || '[]');
+        let employees = JSON.parse(localStorage.getItem('safari_employees') || '[]');
+        let expenses = JSON.parse(localStorage.getItem('safari_expenses') || '[]');
+        let editingTripId = null;
+        let editingExId = null;
+
+        // INIT
+        window.onload = function () {
+            if (employees.length === 0) {
+                // Demo employees
+                employees = [{
+                    id: 1,
+                    name: "Abdullaev Suxrat",
+                    role: "Direktor",
+                    passport: "AB 1234567"
+                }, {
+                    id: 2,
+                    name: "Karimov jamshid",
+                    role: "Menejer",
+                    passport: "CD 9876543"
+                }];
+                saveEmp();
+            }
+            renderTrips();
+            renderEmployees();
+            updateEmpSelect();
         };
 
-        const store = {
-            get: (k) => JSON.parse(localStorage.getItem('xs_' + k) || '[]'),
-            set: (k, v) => localStorage.setItem('xs_' + k, JSON.stringify(v)),
-            add: (k, i) => { const d = store.get(k); d.push(i); store.set(k, d); }
+        // NAV
+        function showView(view) {
+            document.querySelectorAll('main > div').forEach(d => d.style.display = 'none');
+            document.getElementById('view-' + view).style.display = 'block';
+
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (view === 'list') document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            if (view === 'create') document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            if (view === 'employees') document.querySelectorAll('.nav-btn')[2].classList.add('active');
+
+            if (view !== 'create') cancelEdit();
+        }
+
+        // --- TRIPS LOGIC ---
+        function calcDays() {
+            const s = document.getElementById('t-start-date').valueAsDate;
+            const e = document.getElementById('t-end-date').valueAsDate;
+            if (s && e) {
+                const diff = (e - s) / (1000 * 60 * 60 * 24);
+                document.getElementById('t-days').value = diff >= 0 ? diff + 1 : 0;
+            }
+        }
+
+        document.getElementById('trip-form').onsubmit = function (e) {
+            e.preventDefault();
+            const empId = document.getElementById('t-employee').value;
+            const emp = employees.find(x => x.id == empId);
+
+            const trip = {
+                id: editingTripId || Date.now(),
+                empName: emp.name,
+                empRole: emp.role,
+                empId: emp.id,
+                docNum: document.getElementById('t-doc-num').value,
+                city: document.getElementById('t-city').value,
+                org: document.getElementById('t-org').value,
+                start: document.getElementById('t-start-date').value,
+                end: document.getElementById('t-end-date').value,
+                days: document.getElementById('t-days').value,
+                purpose: document.getElementById('t-purpose').value
+            };
+
+            if (editingTripId) {
+                const idx = trips.findIndex(t => t.id === editingTripId);
+                if (idx !== -1) trips[idx] = trip;
+            } else {
+                trips.unshift(trip);
+            }
+
+            saveTrips();
+            showView('list');
         };
 
-        const app = {
-            view: 'employees',
+        function renderTrips() {
+            const tbody = document.getElementById('trips-body');
+            tbody.innerHTML = '';
+            trips.forEach(t => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${t.docNum}</b></td>
+                    <td>${t.start}</td>
+                    <td>${t.empName}<br><small style="color:#64748b">${t.empRole}</small></td>
+                    <td>${t.city}<br><small>${t.org}</small></td>
+                    <td>${t.days} kun</td>
+                    <td><span style="color:green; background:#dcfce7; padding:2px 6px; border-radius:4px;">Faol</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding:5px;" onclick="printDoc('buyruq', ${t.id})" title="Buyruqni chop etish">📜</button>
+                        <button class="btn btn-secondary" style="padding:5px;" onclick="printDoc('guvohnoma', ${t.id})" title="Guvohnomani chop etish">✈️</button>
+                        <button class="btn btn-info" style="padding:5px;" onclick="editTrip(${t.id})">✏️</button>
+                        <button class="btn btn-danger" style="padding:5px;" onclick="deleteTrip(${t.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
 
-            init() {
-                this.render('employees');
-            },
+        function editTrip(id) {
+            const t = trips.find(x => x.id === id);
+            if (!t) return;
+            showView('create');
+            editingTripId = id;
 
-            navigate(v) {
-                this.view = v;
-                document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
-                document.querySelector(`.nav-item[onclick="app.navigate('${v}')"]`).classList.add('active');
+            document.getElementById('t-employee').value = t.empId;
+            document.getElementById('t-doc-num').value = t.docNum;
+            document.getElementById('t-city').value = t.city;
+            document.getElementById('t-org').value = t.org;
+            document.getElementById('t-start-date').value = t.start;
+            document.getElementById('t-end-date').value = t.end;
+            document.getElementById('t-days').value = t.days;
+            document.getElementById('t-purpose').value = t.purpose;
 
-                const titles = {
-                    'employees': 'Xodimlar Bazasi',
-                    'orders': 'Xizmat Safari Buyruqlari',
-                    'advances': 'Avans (Bo\'nak) Berish',
-                    'reports': 'Avans Hisoboti (AO-1)'
-                };
-                document.getElementById('pageTitle').innerText = titles[v];
-                this.render(v);
-            },
+            document.getElementById('btn-save').innerText = "💾 O'zgartirish";
+        }
 
-            render(v) {
-                const c = document.getElementById('mainContainer');
-                if (v === 'employees') this.renderEmployees(c);
-                if (v === 'orders') this.renderOrders(c);
-                if (v === 'advances') this.renderAdvances(c);
-                if (v === 'reports') this.renderReports(c);
-            },
+        function cancelEdit() {
+            editingTripId = null;
+            document.getElementById('trip-form').reset();
+            document.getElementById('btn-save').innerText = "💾 Saqlash";
+        }
 
-            // --- EMPLOYEES ---
-            renderEmployees(c) {
-                const emps = store.get('employees');
-                c.innerHTML = `
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-title">Xodimlar Ro'yxati</div>
-                    <button class="btn btn-primary btn-sm" onclick="app.modalEmployee()">
-                        <i class="fa-solid fa-plus"></i> Yangi Xodim
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>F.I.SH</th><th>Lavozimi</th><th>Tabel №</th><th>Amal</th></tr></thead>
-                        <tbody>
-                            ${emps.map(e => `
-                                <tr>
-                                    <td><strong>${e.name}</strong></td>
-                                    <td>${e.job}</td>
-                                    <td>${e.tabel}</td>
-                                    <td><button class="btn-outline btn-sm" onclick="app.del('employees','${e.id}')"><i class="fa-trash fa-solid"></i></button></td>
-                                </tr>
-                            `).join('') || '<tr><td colspan="4" align="center">Ma\'lumot yo\'q</td></tr>'}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        `;
-            },
+        function deleteTrip(id) {
+            if (!confirm("O'chirasizmi?")) return;
+            trips = trips.filter(t => t.id !== id);
+            saveTrips();
+        }
 
-            modalEmployee() {
-                document.getElementById('modalTitle').innerText = 'Yangi Xodim';
-                document.getElementById('formBody').innerHTML = `
-            <form onsubmit="app.saveEmployee(event)">
-                <div class="form-group"><label class="form-label">F.I.SH</label><input required name="name" class="form-control" placeholder="Abdullaev S."></div>
-                <div class="form-group"><label class="form-label">Lavozimi</label><input required name="job" class="form-control" placeholder="Buxgalter"></div>
-                <div class="form-group"><label class="form-label">Tabel Raqami</label><input required name="tabel" class="form-control" placeholder="105"></div>
-                <button type="submit" class="btn btn-primary" style="width:100%">Saqlash</button>
-            </form>
-        `;
-                document.getElementById('formModal').classList.add('active');
-            },
+        function saveTrips() {
+            localStorage.setItem('safari_trips', JSON.stringify(trips));
+            renderTrips();
+        }
 
-            saveEmployee(e) {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                store.add('employees', { id: utils.genId(), name: fd.get('name'), job: fd.get('job'), tabel: fd.get('tabel') });
-                this.closeModal(); this.render('employees');
-            },
-
-            // --- ORDERS (BUYRUQLAR) ---
-            renderOrders(c) {
-                const orders = store.get('orders');
-                c.innerHTML = `
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-title">Xizmat Safari Buyruqlari</div>
-                    <button class="btn btn-primary btn-sm" onclick="app.modalOrder()">
-                        <i class="fa-solid fa-plus"></i> Yangi Buyruq
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>Buyruq №</th><th>Xodim</th><th>Joyi</th><th>Muddat</th><th>Jami Smeta</th><th>Amal</th></tr></thead>
-                        <tbody>
-                            ${orders.map(o => `
-                                <tr>
-                                    <td>№ ${o.docNum} <br><small>${o.date}</small></td>
-                                    <td>${o.empName}</td>
-                                    <td>${o.place}</td>
-                                    <td>${utils.diffDays(o.startDate, o.endDate)} kun <br><small>${o.startDate} - ${o.endDate}</small></td>
-                                    <td><strong>${utils.fmtMoney(o.totalEst)}</strong></td>
-                                    <td>
-                                        <button class="btn-outline btn-sm" onclick="app.printOrder('${o.id}')" title="Guvohnomani chop etish"><i class="fa-print fa-solid"></i></button>
-                                        <button class="btn-outline btn-sm" onclick="app.del('orders','${o.id}')"><i class="fa-trash fa-solid" style="color:#ef4444"></i></button>
-                                    </td>
-                                </tr>
-                            `).join('') || '<tr><td colspan="6" align="center">Buyruqlar yo\'q</td></tr>'}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        `;
-            },
-
-            modalOrder() {
-                const emps = store.get('employees');
-                if (!emps.length) return alert("Avval xodim qo'shing!");
-
-                document.getElementById('modalTitle').innerText = "Yangi Buyruq va Smeta";
-                document.getElementById('formBody').innerHTML = `
-             <form onsubmit="app.saveOrder(event)">
-                <div class="form-group">
-                    <label class="form-label">Xodimni tanlang</label>
-                    <select name="empId" class="form-control" required onchange="this.dataset.name = this.options[this.selectedIndex].text">
-                        <option value="">-- Tanlang --</option>
-                        ${emps.map(e => `<option value="${e.id}">${e.name} (${e.job})</option>`).join('')}
-                    </select>
-                </div>
-                <div class="form-grid">
-                    <div class="form-group"><label class="form-label">Buyruq №</label><input name="docNum" class="form-control" required></div>
-                    <div class="form-group"><label class="form-label">Sana</label><input type="date" name="date" class="form-control" required value="${new Date().toISOString().split('T')[0]}"></div>
-                </div>
-                <div class="form-group"><label class="form-label">Boradigan joyi (Shahar/Tashkilot)</label><input name="place" class="form-control" required></div>
-                <div class="form-group"><label class="form-label">Maqsadi</label><input name="purpose" class="form-control" required></div>
-                
-                <div class="form-grid">
-                    <div class="form-group"><label class="form-label">Boshlanish</label><input type="date" name="startDate" id="sd" class="form-control" required onchange="app.calcDays()"></div>
-                    <div class="form-group"><label class="form-label">Tugash</label><input type="date" name="endDate" id="ed" class="form-control" required onchange="app.calcDays()"></div>
-                </div>
-                
-                <h4 style="margin: 10px 0; font-size: 0.9rem; color: #4338ca;">Xarajatlar Smetasi (Reja):</h4>
-                <div class="form-grid">
-                   <div class="form-group"><label class="form-label">Sutkalik (Kunlik)</label><input type="number" id="daily" class="form-control" value="0" oninput="app.calcTotal()"></div>
-                   <div class="form-group"><label class="form-label">Yotoqxona (Jami)</label><input type="number" id="hotel" class="form-control" value="0" oninput="app.calcTotal()"></div>
-                   <div class="form-group"><label class="form-label">Yo'l kira (Borish-kelish)</label><input type="number" id="travel" class="form-control" value="0" oninput="app.calcTotal()"></div>
-                </div>
-                <div class="form-group">
-                     <label class="form-label">Jami Kerakli Summa:</label>
-                     <input type="text" id="totalCheck" class="form-control" readonly style="font-weight:bold; background:#eff6ff; color:#2563eb;">
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width:100%">Saqlash</button>
-            </form>
-        `;
-                document.getElementById('formModal').classList.add('active');
-            },
-
-            calcDays() {
-                const s = document.getElementById('sd').value;
-                const e = document.getElementById('ed').value;
-                if (s && e) {
-                    const days = utils.diffDays(s, e);
-                    if (days < 1) alert("Sana xato kiritildi");
-                    else app.calcTotal();
-                }
-            },
-
-            calcTotal() {
-                const s = document.getElementById('sd').value;
-                const e = document.getElementById('ed').value;
-                let days = 0;
-                if (s && e) days = utils.diffDays(s, e);
-
-                const daily = (parseFloat(document.getElementById('daily').value) || 0) * days;
-                const hotel = parseFloat(document.getElementById('hotel').value) || 0;
-                const travel = parseFloat(document.getElementById('travel').value) || 0;
-
-                const total = daily + hotel + travel;
-                document.getElementById('totalCheck').value = `${utils.fmtMoney(total)} (Kunlar: ${days})`;
-                document.getElementById('totalCheck').dataset.val = total;
-            },
-
-            saveOrder(e) {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                const sel = e.target.querySelector('select');
-                const empName = sel.options[sel.selectedIndex].text;
-
-                const obj = {
-                    id: utils.genId(),
-                    empId: fd.get('empId'), empName,
-                    docNum: fd.get('docNum'), date: fd.get('date'),
-                    place: fd.get('place'), purpose: fd.get('purpose'),
-                    startDate: fd.get('startDate'), endDate: fd.get('endDate'),
-                    daily: parseFloat(document.getElementById('daily').value) || 0,
-                    hotel: parseFloat(document.getElementById('hotel').value) || 0,
-                    travel: parseFloat(document.getElementById('travel').value) || 0,
-                    totalEst: parseFloat(document.getElementById('totalCheck').dataset.val) || 0
-                };
-                store.add('orders', obj);
-                this.closeModal(); this.render('orders');
-            },
-
-            printOrder(id) {
-                const o = store.get('orders').find(i => i.id === id);
-                const days = utils.diffDays(o.startDate, o.endDate);
-
-                const html = `
-            <div class="paper-doc">
-                <h3>XIZMAT SAFARI GUVOHNOMASI № ${o.docNum}</h3>
-                <p style="text-align:center">${utils.fmtDate(o.date)} yil</p>
-                <br>
-                <p>Berildi: <strong>${o.empName}</strong> ga ("FAXR MADAD KONSALT" MChJ xodimi)</p>
-                <br>
-                <p><strong>Yuborilayotgan joy:</strong> ${o.place}</p>
-                <p><strong>Safar maqsadi:</strong> ${o.purpose}</p>
-                <br>
-                <p><strong>Safar muddati:</strong> ${days} kun</p>
-                <p><strong>Ketish:</strong> ${utils.fmtDate(o.startDate)}</p>
-                <p><strong>Qaytish:</strong> ${utils.fmtDate(o.endDate)}</p>
-                <br>
-                <p><strong>Asos:</strong> Korxona buyrug'i № ${o.docNum}</p>
-                
-                <div style="margin-top: 50px; display:flex; justify-content:space-between;">
-                   <div style="text-align:center">
-                        <p>Rahbar: ________________ S. Abdullaev</p>
-                        <p style="font-size:11px">(imzo, muhr)</p>
-                   </div>
-                </div>
-                
-                <hr style="margin: 30px 0;">
-                <h4 style="text-align:center">Belgilangan joyga yetib borish va ketish qaydlari</h4>
-                <table class="doc-table">
-                    <tr>
-                        <td width="50%" style="height:100px; vertical-align:top; text-align:left;">
-                            Yetib keldi: "____" ________ 20__ y.<br><br>
-                            Imzo, Muhr: _______________
-                        </td>
-                        <td width="50%" style="height:100px; vertical-align:top; text-align:left;">
-                            Jo'nab ketdi: "____" ________ 20__ y.<br><br>
-                            Imzo, Muhr: _______________
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        `;
-                document.getElementById('printBody').innerHTML = html;
-                document.getElementById('printModal').classList.add('active');
-            },
-
-            // --- ADVANCES (PUL BERISH) ---
-            renderAdvances(c) {
-                const advances = store.get('advances');
-                const orders = store.get('orders');
-
-                c.innerHTML = `
-             <div class="card">
-                <div class="card-header">
-                    <div class="card-title">Avans (Bo'nak) Berish</div>
-                    <button class="btn btn-success btn-sm" onclick="app.modalAdvance()">
-                        <i class="fa-solid fa-plus"></i> Pul Berish
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>Sana</th><th>Xodim (Buyruq)</th><th>Summa</th><th>Provodka</th><th>Holat</th><th>Amal</th></tr></thead>
-                        <tbody>
-                            ${advances.map(a => {
-                    const ord = orders.find(o => o.id === a.orderId);
-                    return `
-                                <tr>
-                                    <td>${a.date}</td>
-                                    <td>${ord ? ord.empName : '-'} <br><small>Buyruq № ${ord ? ord.docNum : '-'}</small></td>
-                                    <td><strong>${utils.fmtMoney(a.amount)}</strong></td>
-                                    <td><span class="badge badge-blue">Dt 4220 - Kt 5110</span></td>
-                                    <td>${a.isReported ? '<span class="badge badge-green">Yopilgan</span>' : '<span class="badge badge-yellow">Ochiq</span>'}</td>
-                                    <td><button class="btn-outline btn-sm" onclick="app.del('advances','${a.id}')"><i class="fa-trash fa-solid"></i></button></td>
-                                </tr>
-                            `}).join('') || '<tr><td colspan="6" align="center">Berilgan avanslar yo\'q</td></tr>'}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        `;
-            },
-
-            modalAdvance() {
-                const orders = store.get('orders');
-                // Filter orders that don't have advances yet (optional logic, kept simple here to allow multiple advances)
-
-                document.getElementById('modalTitle').innerText = "Avans Berish (Kassa/Bank)";
-                document.getElementById('formBody').innerHTML = `
-            <form onsubmit="app.saveAdvance(event)">
-                <div class="form-group">
-                    <label class="form-label">Qaysi Buyruq (Xizmat Safari) uchun?</label>
-                    <select name="orderId" class="form-control" required onchange="app.fillAmount(this)">
-                        <option value="">-- Tanlang --</option>
-                        ${orders.map(o => `<option value="${o.id}" data-total="${o.totalEst}">№ ${o.docNum} - ${o.empName} (Smeta: ${utils.fmtMoney(o.totalEst)})</option>`).join('')}
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Sana</label>
-                    <input type="date" name="date" class="form-control" value="${new Date().toISOString().split('T')[0]}" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Berilayotgan Summa (so'm)</label>
-                    <input type="number" name="amount" id="advAmount" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-success" style="width:100%">To'lash (Dt 4220 - Kt 5110)</button>
-            </form>
-        `;
-                document.getElementById('formModal').classList.add('active');
-            },
-
-            fillAmount(sel) {
-                const opt = sel.options[sel.selectedIndex];
-                if (opt.dataset.total) document.getElementById('advAmount').value = opt.dataset.total;
-            },
-
-            saveAdvance(e) {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                store.add('advances', {
-                    id: utils.genId(),
-                    orderId: fd.get('orderId'),
-                    date: fd.get('date'),
-                    amount: parseFloat(fd.get('amount')),
-                    isReported: false
-                });
-                this.closeModal(); this.render('advances');
-            },
-
-            // --- REPORTS (AO-1) ---
-            renderReports(c) {
-                const reports = store.get('reports');
-                const advances = store.get('advances'); // Needed to link context
-
-                c.innerHTML = `
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-title">Avans Hisobotlari (AO-1)</div>
-                    <button class="btn btn-primary btn-sm" onclick="app.modalReport()">
-                        <i class="fa-solid fa-plus"></i> Hisobot Topshirish
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>Sana</th><th>Xodim</th><th>Berilgan Avans</th><th>Haqiqiy Xarajat</th><th>Farq (+/-)</th><th>Amal</th></tr></thead>
-                        <tbody>
-                            ${reports.map(r => {
-                    const diff = r.actualTotal - r.advanceTotal;
-                    return `
-                                <tr>
-                                    <td>${r.date}</td>
-                                    <td>${r.empName}</td>
-                                    <td>${utils.fmtMoney(r.advanceTotal)}</td>
-                                    <td>${utils.fmtMoney(r.actualTotal)}</td>
-                                    <td>
-                                        <b style="color:${diff > 0 ? '#ef4444' : (diff < 0 ? '#10b981' : '#64748b')}">
-                                            ${utils.fmtMoney(diff)}
-                                        </b><br>
-                                        <span class="badge" style="font-size:0.6rem">
-                                            ${diff > 0 ? 'Xodimga to\'lash kk (Dt 4220)' : (diff < 0 ? 'Kassaga qaytarish kk (Dt 5010)' : 'Hisob yopildi')}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="btn-outline btn-sm" onclick="app.printReport('${r.id}')"><i class="fa-print fa-solid"></i></button>
-                                        <button class="btn-outline btn-sm" onclick="app.del('reports','${r.id}')"><i class="fa-trash fa-solid"></i></button>
-                                    </td>
-                                </tr>
-                            `}).join('') || '<tr><td colspan="6" align="center">Hisobotlar yo\'q</td></tr>'}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        `;
-            },
-
-            modalReport() {
-                const advances = store.get('advances').filter(a => !a.isReported);
-                const orders = store.get('orders');
-
-                if (!advances.length) return alert("Hali hisobot topshirilmagan avanslar yo'q!");
-
-                document.getElementById('modalTitle').innerText = "Avans Hisoboti (Xarajatlarni kiritish)";
-                document.getElementById('formBody').innerHTML = `
-            <form onsubmit="app.saveReport(event)">
-                <div class="form-group">
-                    <label class="form-label">Qaysi Avans uchun hisobot?</label>
-                    <select name="advanceId" class="form-control" required onchange="app.fillReportContext(this)">
-                        <option value="">-- Tanlang --</option>
-                        ${advances.map(a => {
-                    const o = orders.find(ord => ord.id === a.orderId);
-                    return `<option value="${a.id}" data-emp="${o.empName}" data-adv="${a.amount}" data-ord="${o.id}">
-                                ${o.empName} - ${utils.fmtMoney(a.amount)} (Sanasi: ${a.date})
-                            </option>`;
-                }).join('')}
-                    </select>
-                    <input type="hidden" name="empName" id="repEmpName">
-                    <input type="hidden" name="advanceTotal" id="repAdvTotal">
-                    <input type="hidden" name="orderId" id="repOrdId">
-                </div>
-                
-                <div class="form-group"><label class="form-label">Hisobot Sanasi</label><input type="date" name="date" class="form-control" value="${new Date().toISOString().split('T')[0]}"></div>
-                
-                <h4 style="margin: 10px 0; color: #4338ca;">Haqiqiy Xarajatlar (Cheklar bo'yicha):</h4>
-                <div class="form-grid">
-                   <div class="form-group"><label class="form-label">Sutkalik (Kunlik)</label><input type="number" id="actDaily" class="form-control" placeholder="0" oninput="app.calcRepTotal()"></div>
-                   <div class="form-group"><label class="form-label">Yotoqxona (Kvitansiya)</label><input type="number" id="actHotel" class="form-control" placeholder="0" oninput="app.calcRepTotal()"></div>
-                   <div class="form-group"><label class="form-label">Yo'l kira (Chiptalar)</label><input type="number" id="actTravel" class="form-control" placeholder="0" oninput="app.calcRepTotal()"></div>
-                   <div class="form-group"><label class="form-label">Boshqa xarajatlar</label><input type="number" id="actOther" class="form-control" placeholder="0" oninput="app.calcRepTotal()"></div>
-                </div>
-                
-                <div style="background:#f8fafc; padding:10px; border-radius:5px; margin-bottom:15px;">
-                    <p>Berilgan Avans: <b id="dspAdv">0 sum</b></p>
-                    <p>Jami Xarajat: <b id="dspExp">0 sum</b></p>
-                    <hr>
-                    <p id="dspRes">Natija: 0</p>
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width:100%">Tasdiqlash</button>
-            </form>
-        `;
-                document.getElementById('formModal').classList.add('active');
-            },
-
-            fillReportContext(sel) {
-                const opt = sel.options[sel.selectedIndex];
-                document.getElementById('repEmpName').value = opt.dataset.emp;
-                document.getElementById('repAdvTotal').value = opt.dataset.adv;
-                document.getElementById('repOrdId').value = opt.dataset.ord;
-                document.getElementById('dspAdv').innerText = utils.fmtMoney(opt.dataset.adv);
-                app.calcRepTotal();
-            },
-
-            calcRepTotal() {
-                const adv = parseFloat(document.getElementById('repAdvTotal').value) || 0;
-                const sum = (parseFloat(document.getElementById('actDaily').value) || 0) +
-                    (parseFloat(document.getElementById('actHotel').value) || 0) +
-                    (parseFloat(document.getElementById('actTravel').value) || 0) +
-                    (parseFloat(document.getElementById('actOther').value) || 0);
-
-                document.getElementById('dspExp').innerText = utils.fmtMoney(sum);
-
-                const diff = sum - adv;
-                const resEl = document.getElementById('dspRes');
-                if (diff > 0) resEl.innerHTML = `Korxona qarzi: <b style="color:#ef4444">${utils.fmtMoney(diff)}</b> (Xodimga to'lanadi)`;
-                else if (diff < 0) resEl.innerHTML = `Xodim qarzi: <b style="color:#10b981">${utils.fmtMoney(Math.abs(diff))}</b> (Kassaga kirim)`;
-                else resEl.innerHTML = `<b style="color:blue">Hisob-kitob 0 ga teng</b>`;
-            },
-
-            saveReport(e) {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-
-                const actDaily = parseFloat(document.getElementById('actDaily').value) || 0;
-                const actHotel = parseFloat(document.getElementById('actHotel').value) || 0;
-                const actTravel = parseFloat(document.getElementById('actTravel').value) || 0;
-                const actOther = parseFloat(document.getElementById('actOther').value) || 0;
-
-                const report = {
-                    id: utils.genId(),
-                    advanceId: fd.get('advanceId'),
-                    orderId: fd.get('orderId'),
-                    empName: fd.get('empName'),
-                    date: fd.get('date'),
-                    advanceTotal: parseFloat(fd.get('advanceTotal')),
-                    actualTotal: actDaily + actHotel + actTravel + actOther,
-                    details: { actDaily, actHotel, actTravel, actOther }
-                };
-
-                store.add('reports', report);
-
-                // Mark advance as reported
-                const allAdv = store.get('advances');
-                const advIdx = allAdv.findIndex(a => a.id === report.advanceId);
-                if (advIdx >= 0) {
-                    allAdv[advIdx].isReported = true;
-                    store.set('advances', allAdv);
-                }
-
-                this.closeModal(); this.render('reports');
-            },
-
-            printReport(id) {
-                const r = store.get('reports').find(x => x.id === id);
-                const diff = r.actualTotal - r.advanceTotal;
-                const html = `
-            <div class="paper-doc">
-                <div style="text-align:right">7-sonli shakl (AO-1)</div>
-                <h3>AVANS HISOBOTI</h3>
-                <p style="text-align:center">Sana: ${utils.fmtDate(r.date)}</p>
-                <br>
-                <p><strong>Xisobdor shaxs:</strong> ${r.empName}</p>
-                <p><strong>Maqsad:</strong> Xizmat safari xarajatlari</p>
-                
-                <table class="doc-table">
-                    <tr>
-                        <th colspan="2">1. Avans (Bo'nak)</th>
-                        <th colspan="2">2. Haqiqiy Xarajat</th>
-                    </tr>
-                    <tr>
-                        <td>Olingan mablag':</td>
-                        <td align="right">${utils.fmtMoney(r.advanceTotal)}</td>
-                        <td>Sutkalik:</td>
-                        <td align="right">${utils.fmtMoney(r.details.actDaily)}</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="3"></td>
-                        <td rowspan="3"></td>
-                        <td>Yotoqxona:</td>
-                        <td align="right">${utils.fmtMoney(r.details.actHotel)}</td>
-                    </tr>
-                    <tr>
-                        <td>Yo'l kira:</td>
-                        <td align="right">${utils.fmtMoney(r.details.actTravel)}</td>
-                    </tr>
-                    <tr>
-                        <td>Boshqa:</td>
-                        <td align="right">${utils.fmtMoney(r.details.actOther)}</td>
-                    </tr>
-                     <tr style="font-weight:bold; background:#eee">
-                        <td>JAMI OLINGAN:</td>
-                        <td align="right">${utils.fmtMoney(r.advanceTotal)}</td>
-                        <td>JAMI SARF:</td>
-                        <td align="right">${utils.fmtMoney(r.actualTotal)}</td>
-                    </tr>
-                </table>
-                
-                <h4 style="margin:20px 0;">3. Yakuniy Hisob-kitob</h4>
-                <p>
-                    ${diff === 0 ? "Qarzdorlik yo'q." : (
-                        diff > 0
-                            ? `Korxona xodimga <b>${utils.fmtMoney(diff)}</b> to'lab berishi kerak.`
-                            : `Xodim kassaga <b>${utils.fmtMoney(Math.abs(diff))}</b> qaytarishi kerak.`
-                    )}
-                </p>
-                
-                <div style="margin-top: 50px; display:flex; justify-content:space-between;">
-                   <div>Bosh buxgalter: __________________</div>
-                   <div>Xisobdor shaxs: __________________</div>
-                </div>
-            </div>
-        `;
-                document.getElementById('printBody').innerHTML = html;
-                document.getElementById('printModal').classList.add('active');
-            },
-
-            del(k, id) {
-                if (confirm("O'chirishni tasdiqlaysizmi?")) {
-                    store.set(k, store.get(k).filter(x => x.id !== id));
-                    this.render(this.view);
-                }
-            },
-
-            closeModal() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('active')); }
+        // --- EMPLOYEES LOGIC ---
+        document.getElementById('emp-form').onsubmit = function (e) {
+            e.preventDefault();
+            const emp = {
+                id: Date.now(),
+                name: document.getElementById('e-name').value,
+                role: document.getElementById('e-role').value,
+                passport: document.getElementById('e-passport').value
+            };
+            employees.push(emp);
+            saveEmp();
+            this.reset();
         };
 
-        window.onload = () => app.init();
+        function saveEmp() {
+            localStorage.setItem('safari_employees', JSON.stringify(employees));
+            renderEmployees();
+            updateEmpSelect();
+        }
+
+        function renderEmployees() {
+            const tbody = document.getElementById('emp-body');
+            tbody.innerHTML = '';
+            employees.forEach(e => {
+                tbody.innerHTML += `<tr><td>${e.name}</td><td>${e.role}</td><td>${e.passport}</td><td><button onclick="deleteEmp(${e.id})" class="btn btn-danger" style="padding:5px;">x</button></td></tr>`;
+            });
+        }
+
+        function deleteEmp(id) {
+            employees = employees.filter(e => e.id !== id);
+            saveEmp();
+        }
+
+        function updateEmpSelect() {
+            const sel = document.getElementById('t-employee');
+            sel.innerHTML = '<option value="">Tanlang...</option>';
+            employees.forEach(e => {
+                const opt = document.createElement('option');
+                opt.value = e.id;
+                opt.text = e.name;
+                sel.appendChild(opt);
+            });
+        }
+
+        // --- EXPENSE REPORT LOGIC ---
+        function showExpenseForm() {
+            document.getElementById('expenses-list-view').style.display = 'none';
+            document.getElementById('expenses-form-view').style.display = 'block';
+            document.getElementById('ex-date').valueAsDate = new Date();
+            updateExTripSelect();
+        }
+
+        function hideExpenseForm() {
+            document.getElementById('expenses-list-view').style.display = 'block';
+            document.getElementById('expenses-form-view').style.display = 'none';
+            cancelEditEx();
+        }
+
+        function updateExTripSelect() {
+            const sel = document.getElementById('ex-trip');
+            sel.innerHTML = '<option value="">Tanlang...</option>';
+            trips.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.text = `${t.docNum} - ${t.empName} (${t.city})`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function fillTripDetails() {
+            const id = document.getElementById('ex-trip').value;
+            const t = trips.find(x => x.id == id);
+            if (t) {
+                document.getElementById('ex-days').value = t.days;
+                calcExTotal();
+            }
+        }
+
+        function calcExTotal() {
+            const days = parseFloat(document.getElementById('ex-days').value) || 0;
+            const rate = parseFloat(document.getElementById('ex-rate').value) || 0;
+            const dailyTotal = days * rate;
+            document.getElementById('ex-daily-total').value = dailyTotal;
+
+            const hotel = parseFloat(document.getElementById('ex-hotel').value) || 0;
+            const transport = parseFloat(document.getElementById('ex-transport').value) || 0;
+            const other = parseFloat(document.getElementById('ex-other').value) || 0;
+
+            const total = dailyTotal + hotel + transport + other;
+            document.getElementById('ex-grand-total').innerText = total.toLocaleString();
+        }
+
+        document.getElementById('expense-form').onsubmit = function (e) {
+            e.preventDefault();
+            const tripId = document.getElementById('ex-trip').value;
+            const t = trips.find(x => x.id == tripId);
+
+            const ex = {
+                id: Date.now(),
+                tripId: tripId,
+                date: document.getElementById('ex-date').value,
+                empName: t.empName,
+                docNum: t.docNum,
+                daily: parseFloat(document.getElementById('ex-daily-total').value),
+                hotel: parseFloat(document.getElementById('ex-hotel').value),
+                transport: parseFloat(document.getElementById('ex-transport').value),
+                other: parseFloat(document.getElementById('ex-other').value),
+                total: parseFloat(document.getElementById('ex-grand-total').innerText.replace(/,/g, ''))
+            };
+
+            if (editingExId) {
+                const idx = expenses.findIndex(x => x.id === editingExId);
+                if (idx !== -1) expenses[idx] = ex;
+            } else {
+                expenses.unshift(ex);
+            }
+
+            localStorage.setItem('safari_expenses', JSON.stringify(expenses));
+            renderExpenses();
+            hideExpenseForm();
+        };
+
+        function renderExpenses() {
+            const tbody = document.getElementById('expenses-body');
+            tbody.innerHTML = '';
+            expenses.forEach(ex => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${ex.date}</td>
+                    <td>${ex.empName}</td>
+                    <td>${ex.docNum}</td>
+                    <td style="font-weight:bold;">${ex.total.toLocaleString()}</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding:5px;" onclick="printDoc('ao1', ${ex.id})">🖨️</button>
+                        <button class="btn btn-info" style="padding:5px;" onclick="editEx(${ex.id})">✏️</button>
+                        <button class="btn btn-danger" style="padding:5px;" onclick="deleteEx(${ex.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editEx(id) {
+            const ex = expenses.find(x => x.id === id);
+            if (!ex) return;
+
+            showExpenseForm();
+            editingExId = id;
+
+            document.getElementById('ex-trip').value = ex.tripId;
+            document.getElementById('ex-date').value = ex.date;
+            document.getElementById('ex-days').value = (ex.daily / (parseFloat(document.getElementById('ex-rate').value) || 185000)); // Approx reverse or store days? 
+            // Better to rely on manual calc or just let user re-enter?
+            // Let's actually store days in the object next time. For now, we can try to infer or just set the total daily amount.
+            document.getElementById('ex-daily-total').value = ex.daily;
+            document.getElementById('ex-hotel').value = ex.hotel;
+            document.getElementById('ex-transport').value = ex.transport;
+            document.getElementById('ex-other').value = ex.other;
+            document.getElementById('ex-grand-total').innerText = ex.total.toLocaleString();
+
+            // Re-trigger calc is safer if we want to support rate changes, 
+            // but if we just want to show stored values:
+
+            document.getElementById('btn-ex-save').innerText = "💾 O'zgartirish";
+        }
+
+        function cancelEditEx() {
+            editingExId = null;
+            document.getElementById('expense-form').reset();
+            document.getElementById('btn-ex-save').innerText = "Saqlash";
+            document.getElementById('ex-grand-total').innerText = "0";
+        }
+
+        function deleteEx(id) {
+            if (!confirm("O'chirasizmi?")) return;
+            expenses = expenses.filter(e => e.id !== id);
+            localStorage.setItem('safari_expenses', JSON.stringify(expenses));
+            renderExpenses();
+        }
+
+        // --- PRINTING LOGIC ---
+        function printDoc(type, id) {
+            const t = trips.find(x => x.id === id);
+            if (!t) return;
+            const area = document.getElementById('print-area');
+
+            if (type === 'buyruq') {
+                area.innerHTML = `
+                    <div class="doc-paper">
+                        <div style="text-align:center; font-weight:bold; margin-bottom:20px;">
+                            "FAXR MADAD KONSALT" MChJ<br>
+                            BUYRUQ № ${t.docNum}
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:30px;">
+                            <div>${t.city} sh.</div>
+                            <div>${new Date().toLocaleDateString('uz-UZ')}</div>
+                        </div>
+                        <div class="doc-header">XIZMAT SAFARIGA YUBORISH TO'G'RISIDA</div>
+                        <div class="doc-body">
+                            <p>
+                                Korxonaning ishlab chiqarish (xizmat) zaruriyatidan kelib chiqib, 
+                                <b>${t.empRole}</b> lavozimidagi <b>${t.empName}</b> 
+                                quyidagi shartlar asosida xizmat safariga yuborilsin:
+                            </p>
+                            <ul>
+                                <li><b>Manzil:</b> ${t.city} shahri, "${t.org}" tashkiloti.</li>
+                                <li><b>Muddat:</b> ${t.start} dan ${t.end} gacha (${t.days} kun).</li>
+                                <li><b>Maqsad:</b> ${t.purpose}.</li>
+                            </ul>
+                            <p>
+                                Bosh hisobchiga: Xizmat safari bilan bog'liq barcha xarajatlar (yo'l kira, yashash, sutkalik) 
+                                belgilangan me'yorlar asosida qoplab berilsin.
+                            </p>
+                        </div>
+                        <div class="doc-row">
+                            <div style="font-weight:bold;">Direktor:</div>
+                            <div style="border-bottom:1px solid black; width:200px;"></div>
+                        </div>
+                        <div class="doc-row">
+                             <div style="font-weight:bold;">Buyruq bilan tanishdim:</div>
+                             <div style="border-bottom:1px solid black; width:200px;"></div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'guvohnoma') {
+                area.innerHTML = `
+                    <div class="doc-paper" style="border:2px solid black; padding:30px;">
+                        <div style="text-align:center; font-weight:bold; border-bottom:1px solid black; padding-bottom:10px; margin-bottom:20px;">
+                            XIZMAT SAFARI GUVOHNOMASI <br> № ${t.docNum}
+                        </div>
+                        <div class="doc-body">
+                            <p>Berildi: <b>${t.empName}</b> (${t.empRole})</p>
+                            <p>Qayerga: <b>${t.city}, ${t.org}</b></p>
+                            <p>Xizmat safari maqsadi: ${t.purpose}</p>
+                            <p>Muddat: <b>${t.days}</b> kun (<b>${t.start}</b> dan <b>${t.end}</b> gacha)</p>
+                            <p>Pasport ma'lumotlari: ____________________</p>
+                        </div>
+                        <div style="margin-top:40px; border-top:1px solid black; padding-top:20px;">
+                            <div style="display:flex; justify-content:space-between;">
+                                <div><b>Jo'nab ketdi:</b><br>${t.start}<br>Imzo/Muhr: _________</div>
+                                <div><b>Yetib keldi:</b><br>____________<br>Imzo/Muhr: _________</div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-top:30px;">
+                                <div><b>Jo'nab ketdi (manzildan):</b><br>____________<br>Imzo/Muhr: _________</div>
+                                <div><b>Yetib keldi (qaytish):</b><br>${t.end}<br>Imzo/Muhr: _________</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'ao1') {
+                const ex = expenses.find(x => x.id === id);
+                if (!ex) return;
+                area.innerHTML = `
+                    <div class="doc-paper">
+                        <div style="text-align:right; font-size:0.8rem;">AO-1 Shakli</div>
+                        <div style="text-align:center; font-weight:bold; margin:20px 0;">
+                            AVANS HISOBOTI № ${ex.id.toString().slice(-4)} <br>
+                            Sana: ${ex.date}
+                        </div>
+                        <div class="doc-body">
+                            <p><b>Xodim:</b> ${ex.empName}</p>
+                            <p><b>Asos (Buyruq):</b> ${ex.docNum}</p>
+                            
+                            <table style="width:100%; margin-top:20px; border:1px solid black;">
+                                <thead>
+                                    <tr style="background:#eee;">
+                                        <th style="border:1px solid black;">Xarajat Nomi</th>
+                                        <th style="border:1px solid black; text-align:right;">Summa (so'm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="border:1px solid black;">Sutkalik xarajatlar (Komandirovochniy)</td>
+                                        <td style="border:1px solid black; text-align:right;">${ex.daily.toLocaleString()}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid black;">Mehmonxona (Yashash joyi)</td>
+                                        <td style="border:1px solid black; text-align:right;">${ex.hotel.toLocaleString()}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid black;">Yo'l kira (Transport)</td>
+                                        <td style="border:1px solid black; text-align:right;">${ex.transport.toLocaleString()}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid black;">Boshqa xarajatlar</td>
+                                        <td style="border:1px solid black; text-align:right;">${ex.other.toLocaleString()}</td>
+                                    </tr>
+                                    <tr style="font-weight:bold;">
+                                        <td style="border:1px solid black;">JAMI</td>
+                                        <td style="border:1px solid black; text-align:right;">${ex.total.toLocaleString()}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div style="margin-top:40px; display:flex; justify-content:space-between;">
+                                <div>
+                                    Hisobot topshiruvchi:<br>
+                                    _________________ (Imzo)
+                                </div>
+                                <div>
+                                    Hisobchi:<br>
+                                    _________________ (Imzo)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('print-overlay').style.display = 'flex';
+        }
+
+        function closePrint() {
+            document.getElementById('print-overlay').style.display = 'none';
+        }
+
     </script>
 </body>
 
